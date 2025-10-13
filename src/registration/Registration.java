@@ -6,50 +6,56 @@ package registration;
 
 import java.util.Scanner;
 
-// ---------------- Registration Class ----------------
 public class Registration {
-    Scanner input = new Scanner(System.in);
-    String Username;
-    String Name;
-    String Surname;
-    String Password;
-    String cellphoneNum;
+    private String username;
+    private String name;
+    private String surname;
+    private String password;
+    private String cellphoneNum;
 
     public void collectInfo() {
-        // prompt user for name
-        System.out.println("Please enter your name:");
-        Name = input.nextLine();
+        Scanner input = new Scanner(System.in);
 
-        // prompt user for surname
-        System.out.println("Please enter your surname:");
-        Surname = input.nextLine();
+        System.out.print("Enter your Name: ");
+        name = input.nextLine();
 
-        // prompt user for username
+        System.out.print("Enter your Surname: ");
+        surname = input.nextLine();
+
+        // Username validation
         do {
-            System.out.println("Please enter your username:");
-            Username = input.nextLine();
-        } while (!Login.checkUserName(Username));
+            System.out.print("Enter a Username (must contain '_' and ≤ 5 characters): ");
+            username = input.nextLine();
+            if (!Login.checkUserName(username)) {
+                System.out.println("❌ Username incorrectly formatted!");
+            }
+        } while (!Login.checkUserName(username));
 
-        // prompt user for password
+        // Password validation
         do {
-            System.out.println("Please enter a password:");
-            Password = input.nextLine();
-        } while (!Login.checkPasswordComplexity(Password));
+            System.out.print("Enter a Password (8+ chars, with capital, number, special char): ");
+            password = input.nextLine();
+            if (!Login.checkPasswordComplexity(password)) {
+                System.out.println("❌ Password incorrectly formatted!");
+            }
+        } while (!Login.checkPasswordComplexity(password));
 
-        // prompt user for cellphone number
+        // Cell number validation
         do {
-            System.out.println("Please enter your phone number (format: +27xxxxxxxxx):");
+            System.out.print("Enter your phone number (+27xxxxxxxxx): ");
             cellphoneNum = input.nextLine();
+            if (!Login.checkCellPhoneNumber(cellphoneNum)) {
+                System.out.println("❌ Invalid cellphone number format!");
+            }
         } while (!Login.checkCellPhoneNumber(cellphoneNum));
 
-        // Register the user
-        String registerMessage = Login.registerUser(Name, Surname, Username, Password, cellphoneNum);
-        System.out.println(registerMessage);
+        // Display registration message
+        String regMsg = Login.registerUser(name, surname, username, password, cellphoneNum);
+        System.out.println("\n✅ " + regMsg);
 
-        // Example login
-        Login login = new Login(Username, Password, Name, Surname);
-        boolean loginStatus = login.loginUser(Username, Password);
-        System.out.println(login.returnLoginStatus(loginStatus));
+        // Proceed to login
+        Login login = new Login(username, password, name, surname);
+        login.loginPrompt();
     }
 
     public static void main(String[] args) {
@@ -57,8 +63,6 @@ public class Registration {
         reg.collectInfo();
     }
 }
-
-
     
     
     
